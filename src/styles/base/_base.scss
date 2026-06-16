@@ -1,0 +1,17 @@
+@use "../abstracts" as *;
+
+html {
+  font-size: 62.5%; /* 62.5% of 16px = 10px */
+}
+
+body {
+  margin: 0;
+  /* Scales between 1rem (16px) and 3rem (48px) based on viewport width */
+  padding: clamp(1rem, 5vw, 3rem);
+  font-size: 1.6rem; /* Restores the readable size back to 16px for global text */
+  background-color: $color-white;
+
+  @include respond-to("md") {
+    background-color: $color-primary;
+  }
+}
